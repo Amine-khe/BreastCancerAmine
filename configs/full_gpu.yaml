@@ -1,0 +1,11 @@
+# Entraînement complet sur le PC de l'école (RTX 5090, 32 Go de VRAM).
+_base_: base.yaml
+
+data:
+  subset: null
+  num_workers: 8
+
+train:
+  img_size: 1024          # les microcalcifications disparaissent en dessous
+  batch_size: 16
+  epochs: 30

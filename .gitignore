@@ -1,0 +1,19 @@
+# Données et sorties : trop lourdes et/ou sensibles pour git
+data/
+outputs/
+*.zip
+*.pt
+*.pth
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Système / éditeur
+.DS_Store
+.vscode/
+kaggle.json

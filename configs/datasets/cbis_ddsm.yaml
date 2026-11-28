@@ -1,0 +1,26 @@
+name: cbis_ddsm
+
+source:
+  kaggle_slug: awsaf49/cbis-ddsm-breast-cancer-image-dataset
+  url: https://www.kaggle.com/datasets/awsaf49/cbis-ddsm-breast-cancer-image-dataset
+  original: https://www.cancerimagingarchive.net/collection/cbis-ddsm/  
+  license: CC BY 3.0
+  download_size: ~5.3 Go (zip)
+
+layout:
+  csv_dir: csv
+  jpeg_dir: jpeg
+  dicom_info: csv/dicom_info.csv
+  case_files:
+    train:
+      - csv/mass_case_description_train_set.csv
+      - csv/calc_case_description_train_set.csv
+    test:
+      - csv/mass_case_description_test_set.csv
+      - csv/calc_case_description_test_set.csv
+
+# Correspondance pathologie → label binaire
+label_map:
+  BENIGN: 0
+  BENIGN_WITHOUT_CALLBACK: 0
+  MALIGNANT: 1

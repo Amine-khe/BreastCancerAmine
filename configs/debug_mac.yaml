@@ -1,0 +1,11 @@
+# Débogage rapide sur Mac : on vérifie que tout tourne, pas les performances.
+_base_: base.yaml
+
+data:
+  subset: 100
+  num_workers: 2
+
+train:
+  img_size: 512
+  batch_size: 8
+  epochs: 2

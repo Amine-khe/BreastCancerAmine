@@ -1,0 +1,28 @@
+
+seed: 42
+device: auto    # auto = cuda > mps > cpu
+output_dir: outputs/runs
+
+data:
+  dataset: cbis_ddsm      # → charge configs/datasets/cbis_ddsm.yaml dans cfg["dataset"]
+  data_dir: data/raw/cbis-ddsm
+  processed_dir: data/processed
+  subset: null            # null = tout ; un entier N = N images (debug)
+  val_fraction: 0.15      # part du train officiel réservée à la validation (par patiente)
+  num_workers: 4
+
+model:
+  name: efficientnet_b0   # tout nom timm : convnext_tiny, resnet50, ...
+  pretrained: true
+  drop_rate: 0.2
+
+train:
+  img_size: 512
+  batch_size: 16
+  epochs: 20
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  loss: weighted_bce      # weighted_bce | focal
+  focal_gamma: 2.0
+  amp: auto               # auto = bf16 sur CUDA, désactivé ailleurs
+  early_stopping_patience: 5
