@@ -1,6 +1,6 @@
 # Données et sorties : trop lourdes et/ou sensibles pour git
-data/
-outputs/
+/data/
+/outputs/
 *.zip
 *.pt
 *.pth

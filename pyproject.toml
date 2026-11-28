@@ -1,7 +1,7 @@
 [project]
 name = "bcd"
 version = "0.1.0"
-description = "Détection du cancer du sein sur mammographies (CBIS-DDSM → VinDr → RSNA)"
+description = "Classification bénin / malin de mammographies CBIS-DDSM"
 requires-python = ">=3.10,<3.13"
 dependencies = [
     "torch>=2.7",          # >= 2.7 obligatoire pour les GPU Blackwell (RTX 5090)

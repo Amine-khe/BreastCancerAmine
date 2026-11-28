@@ -22,11 +22,6 @@ from bcd.config import add_config_args, config_from_args
 from bcd.data import cbis_ddsm
 from bcd.data.table import validate_table
 
-# Un constructeur de table par dataset. VinDr et RSNA viendront s'ajouter ici.
-BUILDERS = {
-    "cbis_ddsm": cbis_ddsm.build_image_table,
-}
-
 
 def print_summary(df: pd.DataFrame) -> None:
     print(f"\n{len(df)} images, {df['patient_id'].nunique()} patientes")
@@ -83,7 +78,7 @@ def main() -> None:
     out_dir = Path(cfg["data"]["processed_dir"]) / name
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    df = BUILDERS[name](cfg)
+    df = cbis_ddsm.build_image_table(cfg)
     validate_table(df, data_dir)
     df.to_csv(out_dir / "images.csv", index=False)
     print(f"Table : {out_dir / 'images.csv'}")
